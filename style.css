@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Playpen+Sans&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Playpen Sans", cursive;
+  font-weight: 900;
+  font-size: large;
+}
+
+html, body {
+  height: 100%;
+  background: linear-gradient(135deg, #000000, #550000, #ffcc00);
+  background-size: 400% 400%;
+  animation: bgFlow 15s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes bgFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.wrapper {
+  width: 90vw;
+  max-width: 500px;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 0 40px #ffcc00;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #ff0000;
+}
+
+#moves-count, #time {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #ffcc00;
+  text-shadow: 0 0 10px #ff0000;
+  margin-bottom: 0.5rem;
+}
+
+.game-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.card-container {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-before, .card-after {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  transition: transform 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px #ff0000;
+}
+
+.card-before {
+  background: radial-gradient(circle, #ffcc00, #ff0000);
+  font-size: 2rem;
+  font-weight: bold;
+  color: #000;
+  transform: rotateY(0deg);
+  text-shadow: 0 0 5px #fff;
+}
+
+.card-after {
+  background-color: #222;
+  transform: rotateY(180deg);
+}
+
+.card-after img.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  pointer-events: none;
+  box-shadow: 0 0 20px #ffcc00;
+}
+
+.card-container.flipped .card-before {
+  transform: rotateY(180deg);
+}
+.card-container.flipped .card-after {
+  transform: rotateY(0deg);
+}
+
+.controls-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(#ffcc00, #ff0000);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  margin-bottom: 1rem;
+}
+
+.controls-container #start{
+  margin-bottom: 1em;
+}
+
+.controls-container button,
+#stop {
+  font-size: 1.2rem;
+  padding: 0.8rem 1.5rem;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: #000;
+  color: #ffcc00;
+  box-shadow: 0 0 15px #ff0000;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.controls-container button:hover,
+#stop:hover {
+  background: red;
+  color: #000;
+  box-shadow: 0 0 20px #ffcc00;
+}
+
+.controls-container video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;         
+  height: 100vh;          
+  filter: drop-shadow( 0px 0px 10px black);
+  object-fit: cover;      
+  z-index: -1;
+}
+
+.hide {
+  display: none;
+}
+
+#result {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+#result h2 {
+  font-size: 2.2rem;
+  color: #ffcc00;
+  text-shadow: 0 0 15px red;
+}
+
+#result h4 {
+  font-size: 1.5rem;
+  margin-top: 0.5rem;
+  color: #eee;
+}
+
+.parent {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bolder;
+}
+
+.child {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  transition: all 0.3s cubic-bezier(0.68, 0.85, 0.265, 1.85);
+  border-radius: 5px;
+  margin: 0 5px;
+  box-shadow: 0 0 10px red;
+}
+
+.child:hover {
+  transform: perspective(180px) rotateX(60deg) translateY(2px);
+  background: radial-gradient(#ffcc00, #ff0000);
+  box-shadow: 0 0 25px #ff0000;
+}
+
+.child-1:hover { box-shadow: 0 0 20px #f00; }
+.child-2:hover { box-shadow: 0 0 20px #ff0; }
+.child-3:hover { box-shadow: 0 0 20px #000; }
+.child-4:hover { box-shadow: 0 0 20px #ff9933; }
+
+.button {
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: transparent;
+  font-size: 20px;
+  color: #fff;
+  transition-duration: 0.5s;
+  transition-timing-function: cubic-bezier(0.68, -0.85, 0.265, 1.55);
+}
+
+.child:hover > .button {
+  transform: translate3d(0px, 20px, 30px) perspective(80px) rotateX(-60deg)
+    translateY(2px) translateZ(10px);
+}
+
+.btn-3 svg path {
+  fill: white;
+}
+
+
+@media (max-width: 400px) {
+  .card-before {
+    font-size: 1.5rem;
+  }
+
+  .controls-container button {
+    font-size: 1rem;
+  }
+
+  .controls-container .content {
+    padding: 1rem;
+    text-align: center;
+  }
+
+    #start {
+    font-size: 1.2rem;
+    padding: 0.8rem 1.2rem;
+  }
+
+  #moves-count, #time {
+    font-size: 1.1rem;
+  }
+
+ .controls-container video{
+  position: relative;
+  height: 920vh;
+  width: 90vw;
+  top: 17px;
+  left: 0;
+  z-index: 1;
+  filter: drop-shadow( 0px 0px 10px black);
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.parent {
+  width: 80vw;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bolder;
+}
+}
